@@ -31,6 +31,15 @@ class DashboardTests(unittest.TestCase):
         self.assertIn(b'id="telemetryTemperature"', response.data)
         self.assertIn(b'data-telemetry-tab="thermal"', response.data)
 
+    def test_consultas_navigation_reaches_existing_lro_search(self):
+        response = app.test_client().get("/")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b'href="#consultas"', response.data)
+        self.assertIn(b'<section id="consultas"', response.data)
+        self.assertIn(b"<h2>Consultas</h2>", response.data)
+        self.assertIn(b'id="searchProductsButton"', response.data)
+        self.assertIn(b'id="integrationStatus"', response.data)
+
     def test_preview_calculates_dashboard_values_without_saving_history(self):
         with tempfile.TemporaryDirectory() as directory, patch("app.DATABASE", Path(directory) / "test.sqlite3"), patch(
             "app.resolve_ephemeris", return_value=(FALLBACK_EPHEMERIS, {})
